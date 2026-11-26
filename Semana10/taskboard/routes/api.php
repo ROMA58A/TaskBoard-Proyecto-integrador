@@ -11,5 +11,10 @@ Route::get('/user', function (Request $request) {
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('/transacciones/filtrar', [TransaccionApiController::class, 'filtrar']);
     Route::apiResource('transacciones', TransaccionApiController::class)
-        ->only(['index']);
+        ->only(['index', 'store', 'update'])
+        ->names([
+            'index' => 'api.transacciones.index',
+            'store' => 'api.transacciones.store',
+            'update' => 'api.transacciones.update',
+        ]);
 });

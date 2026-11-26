@@ -3,17 +3,43 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\StoreTransaccionRequest;
+use App\Http\Requests\UpdateTransaccionRequest;
 use App\Http\Resources\TransaccionResource;
 use App\Models\Transaccion;
+use App\Services\TransaccionService;
+use App\Enums\EstadoTransaccion;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
 class TransaccionApiController extends Controller
 {
+    public function __construct(private TransaccionService $servicio)
+    {
+    }
+
+    public function store(StoreTransaccionRequest $request)
+    {
+        $transaccion = $this->servicio->registrar($request->user(), $request->validated());
+
+        return (new TransaccionResource($transaccion))->response()->setStatusCode(201);
+    }
+
+    public function update(UpdateTransaccionRequest $request, string $transaccion)
+    {
+        $transaccion = $this->servicio->cambiarEstado(
+            $request->user(),
+            $transaccion,
+            $request->validated('estado')
+        );
+
+        return new TransaccionResource($transaccion);
+    }
+
     public function index(Request $request)
     {
         $datos = $request->validate([
-            'estado' => ['nullable', Rule::in(['Iniciada', 'Completada', 'Fallida'])],
+            'estado' => ['nullable', Rule::enum(EstadoTransaccion::class)],
         ]);
 
         $query = $this->baseQuery($request);
@@ -28,7 +54,7 @@ class TransaccionApiController extends Controller
     public function filtrar(Request $request)
     {
         $datos = $request->validate([
-            'estado' => ['nullable', Rule::in(['Iniciada', 'Completada', 'Fallida'])],
+            'estado' => ['nullable', Rule::enum(EstadoTransaccion::class)],
             'desde' => ['nullable', 'date'],
             'hasta' => ['nullable', 'date', 'after_or_equal:desde'],
             'monto_min' => ['nullable', 'numeric', 'min:0'],

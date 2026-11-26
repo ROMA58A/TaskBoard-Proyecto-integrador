@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\EstadoTransaccion;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -18,10 +19,14 @@ class Transaccion extends Model
         'monto',
         'cliente_nombre',
         'estado',
+        'metodo',
+        'comision',
     ];
 
     protected $casts = [
         'monto' => 'decimal:2',
+        'comision' => 'decimal:2',
+        'estado' => EstadoTransaccion::class,
     ];
 
     /**

@@ -69,3 +69,8 @@ Brandon Misael Rodríguez Ayala:
 1. Defiende el uso de Laravel por la experiencia existente del equipo.
 2. Sustenta el ahorro de tiempo con las herramientas integradas del framework.
 3. Explica por qué Django sería preferible si el equipo tuviera Python y necesitara su panel administrativo.
+
+## Semana 18 - Arquitectura y buenas prácticas
+
+- [Semana 18](Semana18/README.md)
+- [Refactor y resultados](Semana18/refactor-servicios.md)

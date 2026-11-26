@@ -15,7 +15,7 @@ class TransaccionResource extends JsonResource
             'comercio' => $this->comercio?->nombre_comercio,
             'cliente' => $this->cliente_nombre,
             'monto' => $this->monto,
-            'estado' => $this->estado,
+            'estado' => $this->estado instanceof \BackedEnum ? $this->estado->value : $this->estado,
             'created_at' => $this->created_at,
         ];
     }
