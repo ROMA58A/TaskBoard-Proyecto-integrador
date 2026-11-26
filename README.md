@@ -50,3 +50,21 @@ php menu.php
 ```
 
 Los scripts de base de datos usan consultas preparadas para valores externos. No subas `vendor/` a Git; `composer.lock` si debe versionarse.
+
+## Semana 17 - Frameworks de back-end
+
+Análisis comparativo de Laravel con Django REST Framework:
+
+- [Anexo A - Comparativo y conclusión](docs/anexo-a-comparativo.md)
+- [Diccionario de equivalencias](docs/diccionario-equivalencias.md)
+- [Matriz ponderada](docs/matriz-semana17.md)
+- [Escenarios E a H](docs/escenarios-frameworks.md)
+- [Hoja de debate](docs/hoja-debate-semana17.md)
+
+### Bloque de defensa
+
+Brandon Misael Rodríguez Ayala:
+
+1. Defiende el uso de Laravel por la experiencia existente del equipo.
+2. Sustenta el ahorro de tiempo con las herramientas integradas del framework.
+3. Explica por qué Django sería preferible si el equipo tuviera Python y necesitara su panel administrativo.
