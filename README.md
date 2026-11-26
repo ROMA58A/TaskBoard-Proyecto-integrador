@@ -55,11 +55,12 @@ Los scripts de base de datos usan consultas preparadas para valores externos. No
 
 Análisis comparativo de Laravel con Django REST Framework:
 
-- [Anexo A - Comparativo y conclusión](docs/anexo-a-comparativo.md)
-- [Diccionario de equivalencias](docs/diccionario-equivalencias.md)
-- [Matriz ponderada](docs/matriz-semana17.md)
-- [Escenarios E a H](docs/escenarios-frameworks.md)
-- [Hoja de debate](docs/hoja-debate-semana17.md)
+- [Semana 17](Semana17/README.md)
+- [Anexo A - Comparativo y conclusión](Semana17/docs/anexo-a-comparativo.md)
+- [Diccionario de equivalencias](Semana17/docs/diccionario-equivalencias.md)
+- [Matriz ponderada](Semana17/docs/matriz-semana17.md)
+- [Escenarios E a H](Semana17/docs/escenarios-frameworks.md)
+- [Hoja de debate](Semana17/docs/hoja-debate-semana17.md)
 
 ### Bloque de defensa
 
