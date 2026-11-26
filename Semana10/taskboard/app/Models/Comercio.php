@@ -30,7 +30,6 @@ class Comercio extends Model
     {
         return $this->hasMany(Transaccion::class);
     }
-
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
